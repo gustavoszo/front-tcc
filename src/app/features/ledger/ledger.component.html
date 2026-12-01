@@ -1,0 +1,109 @@
+<div class="ledger app-page">
+  <!-- Summary ribbon -->
+  <div class="ledger__ribbon">
+    <mat-card class="ledger__summary-card">
+      <p class="ledger__summary-label">Saldo atual</p>
+      <p class="ledger__summary-value">{{ store.balance() | currency: 'BRL' }}</p>
+    </mat-card>
+
+    <mat-card class="ledger__summary-card">
+      <p class="ledger__summary-label is-income">Total de receitas</p>
+      <p class="ledger__summary-value is-income">{{ store.totalIncome() | currency: 'BRL' }}</p>
+    </mat-card>
+
+    <mat-card class="ledger__summary-card">
+      <p class="ledger__summary-label">Total de despesas</p>
+      <p class="ledger__summary-value">{{ store.totalExpense() | currency: 'BRL' }}</p>
+    </mat-card>
+  </div>
+
+  <div class="ledger__grid">
+    <!-- Quick transaction form -->
+    <mat-card class="ledger__form-card">
+      <h3>Lançamento rápido</h3>
+      <p class="ledger__form-subtitle">Registre uma nova receita ou despesa.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submitTransaction()" class="ledger__form">
+        <mat-form-field appearance="outline" class="app-form-field">
+          <mat-label>Descrição</mat-label>
+          <input matInput formControlName="description" placeholder="Ex.: Mercado, salário..." />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="app-form-field">
+          <mat-label>Categoria</mat-label>
+          <mat-select formControlName="categoryId">
+            @for (category of store.categories(); track category.id) {
+              <mat-option [value]="category.id">
+                {{ category.name }} · {{ category.type === 'INCOME' ? 'Receita' : 'Despesa' }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (store.categories().length === 0) {
+            <mat-hint>Nenhuma categoria ainda — crie uma em "Gerenciar categorias".</mat-hint>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="app-form-field">
+          <mat-label>Valor (R$)</mat-label>
+          <input matInput type="number" step="0.01" formControlName="value" />
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit" class="app-full-width ledger__submit">
+          <mat-icon>add</mat-icon>
+          Salvar transação
+        </button>
+      </form>
+    </mat-card>
+
+    <div class="ledger__side">
+      <!-- Budgets -->
+      <mat-card class="ledger__budgets-card">
+        <div class="ledger__card-header">
+          <h3>Orçamentos do mês</h3>
+          <button mat-icon-button (click)="openNewBudget()">
+            <mat-icon>add_circle</mat-icon>
+          </button>
+        </div>
+
+        @if (store.budgets().length === 0) {
+          <p class="app-empty-state">Nenhum orçamento definido para este mês.</p>
+        }
+
+        <div class="ledger__budget-list">
+          @for (budget of store.budgets(); track budget.id) {
+            <div class="ledger__budget-item">
+              <div class="ledger__budget-item-header">
+                <span>{{ budget.categoryName }}</span>
+                <span>{{ budget.currentSpent | currency: 'BRL' }} / {{ budget.limitValue | currency: 'BRL' }}</span>
+              </div>
+              <mat-progress-bar
+                mode="determinate"
+                [value]="budgetProgress(budget.currentSpent, budget.limitValue)"
+                [color]="budgetProgress(budget.currentSpent, budget.limitValue) >= 100 ? 'warn' : 'primary'"
+              />
+            </div>
+          }
+        </div>
+      </mat-card>
+
+      <!-- History + categories -->
+      <mat-card class="ledger__history-card">
+        <div>
+          <p class="ledger__summary-label">Transações registradas</p>
+          <p class="ledger__history-count">{{ store.transactions().length }} lançamentos</p>
+        </div>
+
+        <div class="ledger__history-actions">
+          <button mat-stroked-button (click)="openCategories()">
+            <mat-icon>sell</mat-icon>
+            Categorias
+          </button>
+          <button mat-flat-button color="primary" (click)="openHistory()">
+            <mat-icon>list</mat-icon>
+            Ver histórico
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>
