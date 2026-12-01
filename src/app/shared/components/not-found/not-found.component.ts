@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
     <div class="app-empty-state">
       <h1>404</h1>
       <p>Página não encontrada.</p>
-      <a mat-flat-button color="primary" routerLink="/dashboard">Voltar ao início</a>
+      <a mat-flat-button color="primary" routerLink="/ledger">Voltar ao início</a>
     </div>
   `,
 })
