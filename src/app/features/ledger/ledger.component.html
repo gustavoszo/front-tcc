@@ -74,7 +74,19 @@
             <div class="ledger__budget-item">
               <div class="ledger__budget-item-header">
                 <span>{{ budget.categoryName }}</span>
-                <span>{{ budget.currentSpent | currency: 'BRL' }} / {{ budget.limitValue | currency: 'BRL' }}</span>
+                <div class="ledger__budget-item-actions">
+                  <span class="ledger__budget-item-values">{{ budget.currentSpent | currency: 'BRL' }} / {{ budget.limitValue | currency: 'BRL' }}</span>
+                  <button
+                    mat-icon-button
+                    color="warn"
+                    class="ledger__budget-remove"
+                    aria-label="Excluir orçamento"
+                    title="Excluir orçamento"
+                    (click)="removeBudget(budget)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
               </div>
               <mat-progress-bar
                 mode="determinate"

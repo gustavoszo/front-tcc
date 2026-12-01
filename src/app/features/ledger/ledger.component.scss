@@ -120,12 +120,34 @@
 .ledger__budget-item-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 12px;
   margin-bottom: 6px;
+}
 
-  span:last-child {
-    font-family: 'Roboto Mono', monospace;
-    font-weight: 600;
+.ledger__budget-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ledger__budget-item-values {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+}
+
+.ledger__budget-remove {
+  --mdc-icon-button-state-layer-size: 32px;
+  --mdc-icon-button-icon-size: 18px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  margin-right: -6px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
   }
 }
 

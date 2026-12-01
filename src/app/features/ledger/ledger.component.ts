@@ -13,6 +13,8 @@ import { FinanceStoreService } from '../../core/services/finance-store.service';
 import { TransactionHistoryDialogComponent } from './components/transaction-history-dialog/transaction-history-dialog.component';
 import { CategoryDialogComponent } from './components/category-dialog/category-dialog.component';
 import { BudgetDialogComponent } from './components/budget-dialog/budget-dialog.component';
+import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog/confirm-dialog.component';
+import { Budget } from '../../core/models/budget.model';
 
 @Component({
   selector: 'app-ledger',
@@ -75,5 +77,20 @@ export class LedgerComponent implements OnInit {
 
   openNewBudget(): void {
     this.dialog.open(BudgetDialogComponent, { width: '420px', maxWidth: '95vw' });
+  }
+
+  removeBudget(budget: Budget): void {
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: {
+          title: 'Excluir orçamento',
+          message: `Tem certeza que deseja excluir o orçamento de "${budget.categoryName}"?`,
+          confirmLabel: 'Excluir',
+        },
+      })
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (confirmed) this.store.deleteBudget(budget.id);
+      });
   }
 }
